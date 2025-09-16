@@ -20,13 +20,16 @@
   position: absolute;
   width: 100px;
   height: 100px;
-  background-color: #fa208d;
+  background-color: #282524;
   border: 1px solid black;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 2rem;
   font-weight: bold;
+  z-index: -1;
+  background-image: linear-gradient(to bottom, #ffffff 0%, #d3d3d3 30%, #a9a9a9 70%, #808080 100%);
+
 }
 
 .front {

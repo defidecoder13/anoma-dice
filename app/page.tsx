@@ -78,12 +78,12 @@ const DiceGame = () => {
   return (
     <div className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-r from-pink-500 via-pink-600 to-pink-500 text-white relative">
       {/* Wallet Connect */}
-      <img src={"/succinctbg.png"} className="absolute h-full w-full" />
+      <img src={"Anoma.jpeg"} className="absolute h-full w-full" />
 
       <WalletConnect setAccount={setAccount} account={account} />
 
       <div className="mt-6 z-[100]">
-        <h3 className="text-2xl font-semibold mb-4 text-center">
+        <h3 className="text-2xl font-semibold mb-4 text-center text-black">
           Choose a number
         </h3>
         <div className="flex space-x-4 mb-6">
@@ -93,9 +93,9 @@ const DiceGame = () => {
               onClick={() => handleSelectNumber(number)}
               className={`px-6 py-3 rounded-lg text-xl transition-all duration-200 delay-75 cursor-pointer border-2 border-white text-black font-semibold ${
                 selectedNumber === number
-                  ? "bg-pink-800 text-white"
-                  : "bg-pink-300"
-              } hover:bg-pink-800 hover:text-white`}
+                  ? "bg-gray-500 text-white"
+                  : "bg-gray-300"
+              } hover:bg-orange- hover:text-white`}
             >
               {number}
             </button>
@@ -117,12 +117,12 @@ const DiceGame = () => {
         )}
       </div>
       <div className="z-20">
-        <p className="text-black font-semibold text-center text-2xl">
+        <p className="text-white font-semibold text-center text-2xl p-15">
           Follow me if you like it
         </p>
         <div className="w-full flex items-center justify-center gap-5 text-black mt-2">
           <a
-            href="https://x.com/KamleNabankur"
+            href="https://x.com/ritwika_sasmal"
             target="_blank"
             className="text-2xl text-center"
           >

@@ -38,7 +38,7 @@ const WalletConnect = ({
           <p className="text-xl">Connected: {account}</p>
           <button
             onClick={disconnectWallet}
-            className="mt-4 bg-pink-200 px-6 py-3 rounded-lg text-xl hover:bg-pink-700 cursor-pointer text-black"
+            className="mt-4 bg-red-300 px-6 py-3 rounded-lg text-xl hover:bg-red-400 cursor-pointer text-black"
           >
             Disconnect
           </button>
@@ -48,7 +48,7 @@ const WalletConnect = ({
           <p className="text-xl">Please connect your wallet</p>
           <button
             onClick={connectWallet}
-            className="mt-4 bg-pink-200  px-6 py-3 rounded-lg text-xl hover:bg-pink-700 cursor-pointer text-black"
+            className="mt-4 bg-red-300  px-6 py-3 rounded-lg text-xl hover:bg-red-400 cursor-pointer text-black border-b-black"
           >
             Connect Wallet
           </button>

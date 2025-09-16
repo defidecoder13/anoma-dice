@@ -41,17 +41,17 @@ const Dice3D: React.FC<Dice3DProps> = ({
           className={`dice ${isRolling ? "rolling" : ""}`}
           onClick={rollDice}
         >
-          <div className="face front text-yellow-400">{result}</div>
-          <div className="face back text-yellow-400">{result}</div>
-          <div className="face left text-yellow-400">{result}</div>
-          <div className="face right text-yellow-400">{result}</div>
-          <div className="face top text-yellow-400">{result}</div>
-          <div className="face bottom text-yellow-400">{result}</div>
+          <div className="face front text-black">{result}</div>
+          <div className="face back text-black">{result}</div>
+          <div className="face left text-black">{result}</div>
+          <div className="face right text-black">{result}</div>
+          <div className="face top text-black">{result}</div>
+          <div className="face bottom text-black">{result}</div>
         </div>
       </div>
       <button
         onClick={rollDice}
-        className="mt-4 bg-pink-800 border-2 border-pink-200 transition-all duration-200 delay-75 text-white px-6 py-3 rounded-lg text-xl hover:bg-pink-700 cursor-pointer disabled:cursor-not-allowed disabled:bg-pink-400"
+        className="mt-4 bg-red-300 border-2 border-black transition-all duration-200 delay-75 text-white px-6 py-3 rounded-lg text-xl hover:bg-red-400 cursor-pointer disabled:cursor-not-allowed disabled:bg-rose-300"
         disabled={!account}
       >
         Roll Dice
