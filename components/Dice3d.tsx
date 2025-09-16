@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useState } from "react";
+import React, { Dispatch, SetStateAction, useState, useEffect } from "react";
 import "./Dice3D.css";
 
 interface Dice3DProps {
@@ -14,10 +14,21 @@ const Dice3D: React.FC<Dice3DProps> = ({
 }) => {
   const [isRolling, setIsRolling] = useState(false);
   const [result, setResult] = useState<number | null>(null);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const playSound = () => {
-    const audio = new Audio("/dice.wav"); // Path from `public` folder
-    audio.play();
+    if (isClient && typeof window !== "undefined") {
+      try {
+        const audio = new Audio("/dice.wav"); // Path from `public` folder
+        audio.play();
+      } catch (error) {
+        console.error("Error playing sound:", error);
+      }
+    }
   };
 
   const rollDice = () => {

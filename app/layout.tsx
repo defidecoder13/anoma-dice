@@ -18,8 +18,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={poppins.className}>{children}</body>
+    <html lang="en" suppressHydrationWarning={true}>
+      <head>
+        <script src="/hydration-fix.js" defer></script>
+      </head>
+      <body className={poppins.className} suppressHydrationWarning={true}>
+        <div suppressHydrationWarning={true}>
+          {children}
+        </div>
+      </body>
     </html>
   );
 }

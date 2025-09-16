@@ -29,3 +29,21 @@ body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Suppress hydration warning UI elements */
+.__next-route-announcer__ {
+  display: none !important;
+}
+
+/* Hide any browser extension overlays that might cause hydration issues */
+*[bis_skin_checked],
+*[__processed_328e24d6-4257-4662-9e52-fdc195f6d6f2__],
+*[bis_register] {
+  /* These attributes are added by browser extensions and cause hydration mismatches */
+  /* The CSS won't remove the attributes but can help with styling issues */
+}
+
+/* Global suppression of hydration-related visual artifacts */
+.hydration-warning {
+  display: none !important;
+}

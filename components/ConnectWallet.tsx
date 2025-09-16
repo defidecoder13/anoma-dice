@@ -8,12 +8,22 @@ const WalletConnect = ({
   account: string | null;
   setAccount: Dispatch<SetStateAction<string | null>>;
 }) => {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const connectWallet = async () => {
-    if (typeof window.ethereum !== "undefined") {
-      // Create a new provider using window.ethereum (MetaMask)
-      const provider = new ethers.BrowserProvider(window.ethereum);
-      const accounts = await provider.send("eth_requestAccounts", []);
-      setAccount(accounts[0]);
+    if (typeof window !== "undefined" && typeof window.ethereum !== "undefined") {
+      try {
+        // Create a new provider using window.ethereum (MetaMask)
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        const accounts = await provider.send("eth_requestAccounts", []);
+        setAccount(accounts[0]);
+      } catch (error) {
+        console.error("Error connecting wallet:", error);
+      }
     } else {
       alert("Please install MetaMask");
     }
@@ -24,12 +34,18 @@ const WalletConnect = ({
   };
 
   useEffect(() => {
-    if (window.ethereum) {
-      window.ethereum.on("accountsChanged", (accounts: string[]) => {
-        setAccount(accounts[0]);
-      });
+    if (isClient && typeof window !== "undefined" && window.ethereum) {
+      const handleAccountsChanged = (accounts: string[]) => {
+        setAccount(accounts[0] || null);
+      };
+      
+      window.ethereum.on("accountsChanged", handleAccountsChanged);
+      
+      return () => {
+        window.ethereum?.removeListener?.("accountsChanged", handleAccountsChanged);
+      };
     }
-  }, []);
+  }, [isClient, setAccount]);
 
   return (
     <div className="mb-6 z-[100]">

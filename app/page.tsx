@@ -1,28 +1,72 @@
 "use client";
 
-import React, { useState } from "react";
-import Dice3D from "../components/Dice3d"; // Import 3D Dice component
-import WalletConnect from "../components/ConnectWallet"; // Wallet Connect Component
-import confetti from "canvas-confetti"; // Wallet Connect Component
+import dynamic from 'next/dynamic';
+import React, { useState, useEffect } from "react";
+import confetti from "canvas-confetti";
 import { BsTwitterX } from "react-icons/bs";
+
+// Import components dynamically with no SSR
+const Dice3D = dynamic(() => import("../components/Dice3d"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-col items-center">
+      <div className="dice-container">
+        <div className="dice">
+          <div className="face front text-black">1</div>
+        </div>
+      </div>
+      <button disabled className="mt-4 bg-red-300 border-2 border-black text-white px-6 py-3 rounded-lg text-xl cursor-not-allowed disabled:bg-rose-300">
+        Roll Dice
+      </button>
+    </div>
+  ),
+});
+
+const WalletConnect = dynamic(() => import("../components/ConnectWallet"), {
+  ssr: false,
+  loading: () => (
+    <div className="mb-6 z-[100]">
+      <div className="flex flex-col items-center">
+        <p className="text-xl text-black">Loading wallet...</p>
+      </div>
+    </div>
+  ),
+});
 
 const DiceGame = () => {
   const [account, setAccount] = useState<string | null>(null);
   const [selectedNumber, setSelectedNumber] = useState<number | null>(1);
   const [diceRoll, setDiceRoll] = useState<number | null>(null);
   const [resultMessage, setResultMessage] = useState<string>("");
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleSelectNumber = (number: number) => {
     setSelectedNumber(number);
   };
 
   const playSound = () => {
-    const audio = new Audio("/yay.wav"); // Path from `public` folder
-    audio.play();
+    if (isClient && typeof window !== "undefined") {
+      try {
+        const audio = new Audio("/yay.wav"); // Path from `public` folder
+        audio.play();
+      } catch (error) {
+        console.error("Error playing sound:", error);
+      }
+    }
   };
   const playOpsSound = () => {
-    const audio = new Audio("/ops.wav"); // Path from `public` folder
-    audio.play();
+    if (isClient && typeof window !== "undefined") {
+      try {
+        const audio = new Audio("/ops.wav"); // Path from `public` folder
+        audio.play();
+      } catch (error) {
+        console.error("Error playing sound:", error);
+      }
+    }
   };
 
   const shootRealisticCofetti = () => {
@@ -70,7 +114,7 @@ const DiceGame = () => {
       shootRealisticCofetti();
       playSound();
     } else {
-      setResultMessage("Better luck next time!");
+      setResultMessage("😭Better luck next time!😭");
       playOpsSound();
     }
   };
